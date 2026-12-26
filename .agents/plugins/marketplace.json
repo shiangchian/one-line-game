@@ -1,0 +1,20 @@
+{
+  "name": "one-line-game",
+  "interface": {
+    "displayName": "One Line Game"
+  },
+  "plugins": [
+    {
+      "name": "one-line-game",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

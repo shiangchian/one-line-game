@@ -1,0 +1,22 @@
+{
+  "name": "one-line-game",
+  "version": "1.0.0",
+  "description": "Turn one sentence into a finished phone game, in English and Chinese, that the computer has already played hundreds of times.",
+  "author": {
+    "name": "shiangchian",
+    "url": "https://github.com/shiangchian"
+  },
+  "homepage": "https://github.com/shiangchian/one-line-game",
+  "repository": "https://github.com/shiangchian/one-line-game",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "games",
+    "html5-game",
+    "mobile-game",
+    "game-development",
+    "no-code",
+    "zh-tw"
+  ],
+  "displayName": "One Line Game"
+}

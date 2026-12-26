@@ -1,0 +1,40 @@
+export const texts = {
+  en: {
+    language: "English",
+    name: "__NAME__",
+    pitch: "__PITCH__",
+    play: "Play now",
+    levels: "Levels",
+    level: "Level {0}",
+    home: "Home",
+    next: "Next level",
+    again: "Play again",
+    restart: "Restart",
+    soundOn: "Sound on",
+    soundOff: "Sound off",
+    start: "Put a finger on the picture to start.",
+    count: "{0} of {1}",
+    playing: "{0} seconds left. You can still hit {1} rocks.",
+    won: "The basket is full!",
+    lost: "Not this time. Try once more."
+  },
+  zh: {
+    language: "中文",
+    name: "__NAME_ZH__",
+    pitch: "__PITCH_ZH__",
+    play: "直接開始玩",
+    levels: "關卡",
+    level: "第 {0} 關",
+    home: "首頁",
+    next: "下一關",
+    again: "再玩一次",
+    restart: "重新開始",
+    soundOn: "聲音：開",
+    soundOff: "聲音：關",
+    start: "手指按住畫面就開始。",
+    count: "{0} / {1}",
+    playing: "還有 {0} 秒，還能撞到 {1} 顆石頭。",
+    won: "籃子裝滿了！",
+    lost: "這次沒成功，再試一次。"
+  }
+};

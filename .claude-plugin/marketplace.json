@@ -1,0 +1,17 @@
+{
+  "name": "one-line-game",
+  "owner": {
+    "name": "shiangchian"
+  },
+  "metadata": {
+    "description": "One sentence in, a phone game out"
+  },
+  "plugins": [
+    {
+      "name": "one-line-game",
+      "source": "./",
+      "description": "Turn one sentence into a finished phone game, in English and Chinese, that the computer has already played hundreds of times.",
+      "category": "productivity"
+    }
+  ]
+}

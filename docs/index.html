@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Line Game</title>
+<meta name="description" content="Say one sentence. Get a phone game that the computer has already played hundreds of times. 一句話，做出手機遊戲。">
+<meta name="theme-color" content="#c2402f">
+<meta property="og:title" content="One Line Game 一句話做遊戲">
+<meta property="og:description" content="Say one sentence. Get a phone game. 說一句話，做出手機遊戲。">
+<meta property="og:image" content="https://shiangchian.github.io/one-line-game/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root { --red: #c2402f; --cream: #fff3dc; --water: #1b86a3; --deep: #0d4c5e; --ink: #2c1a14; --soft: #6d5348; --rule: #ecd3b4; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fffaf1; font: 400 18px/1.65 ui-rounded, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+h1, h2, h3, p, ol { margin: 0; }
+h2 { font-size: 28px; line-height: 1.25; text-wrap: balance; }
+h3 { font-size: 20px; line-height: 1.35; }
+a { color: var(--deep); }
+.awning { height: 44px; background: repeating-linear-gradient(90deg, var(--red) 0 44px, var(--cream) 44px 88px); border-radius: 0 0 4px 4px; }
+.top { background: var(--water); color: #fff; }
+.top > div { max-width: 1080px; margin: 0 auto; padding: 44px 20px 64px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) 372px; align-items: center; }
+.talk { display: grid; gap: 22px; }
+h1 { font-size: clamp(38px, 7.6vw, 68px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.said { justify-self: start; max-width: 100%; padding: 16px 22px; font-size: clamp(20px, 4.4vw, 27px); line-height: 1.4; font-weight: 700; color: var(--ink); background: #fff; border-radius: 22px 22px 22px 4px; }
+.phone { justify-self: center; width: 100%; max-width: 372px; height: 664px; border: 0; border-radius: 24px; background: #fdf3e3; box-shadow: 0 0 0 9px var(--deep); }
+main { max-width: 900px; margin: 0 auto; padding: 60px 20px 72px; display: grid; gap: 60px; }
+main, section, .talk { grid-template-columns: minmax(0, 1fr); }
+section { display: grid; gap: 18px; }
+.soft { color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+button, .button { font: inherit; font-weight: 700; min-height: 48px; padding: 6px 18px; border-radius: 12px; border: 2px solid var(--rule); color: var(--ink); background: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.top .button { border-color: #fff; }
+button[aria-selected="true"], button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+.top a:focus-visible, .top button:focus-visible { outline-color: #fff; }
+pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--ink); color: #ffeed6; border-radius: 12px; font: 15px/1.7 ui-monospace, Menlo, Consolas, monospace; }
+.found { display: grid; gap: 0; }
+.found p { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.found b { color: var(--red); }
+[data-lang] { display: none; }
+html[lang="en"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="zh"] { display: revert; }
+@media (max-width: 880px) { .top > div { grid-template-columns: minmax(0, 1fr); padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<div class="top"><div>
+  <div class="talk">
+    <div class="row"><button data-set="en">English</button><button data-set="zh-Hant">中文</button></div>
+    <h1><span data-lang="en">One sentence in, a phone game out</span><span data-lang="zh">說一句話，做出手機遊戲</span></h1>
+    <p class="said"><span data-lang="en">“Make a phone game about scooping goldfish at a night market.”</span><span data-lang="zh">「做一個夜市撈金魚的手機遊戲。」</span></p>
+    <p><span data-lang="en">That sentence became this game. Put a finger on the water and play it.</span><span data-lang="zh">這句話變成了這個遊戲。手指按住水面就能玩。</span></p>
+    <p><a class="button" href="goldfish/"><span data-lang="en">Open it full screen</span><span data-lang="zh">全螢幕玩</span></a></p>
+  </div>
+  <iframe class="phone" title="Goldfish Night" loading="lazy"></iframe>
+</div></div>
+<main>
+<section>
+  <h2><span data-lang="en">The computer plays it before you do</span><span data-lang="zh">電腦先玩過，才交給你</span></h2>
+  <p><span data-lang="en">In an action game, every level is played 240 times: by a good player, an average one, random taps, and nobody at all. Then it is opened on three phone sizes. This is what that caught while the goldfish game was being made:</span><span data-lang="zh">動作遊戲的每一關都玩 240 次：高手、普通人、亂按、完全不動，各 60 次。接著在三種手機尺寸上打開。做撈金魚的時候，它抓到這些問題：</span></p>
+  <div class="found">
+    <p><b><span data-lang="en">Too hard</span><span data-lang="zh">太難</span></b> <span data-lang="en">Even the good player never won level 4. The paper net tore too fast.</span><span data-lang="zh">第 4 關連高手都贏不了，因為紙網破得太快。</span></p>
+    <p><b><span data-lang="en">Too easy</span><span data-lang="zh">太簡單</span></b> <span data-lang="en">After the first repair, random taps won every round of the first five levels. Now the net has to sink first.</span><span data-lang="zh">第一次修完，前五關亂按也會贏。所以改成網子要先沉下去。</span></p>
+    <p><b><span data-lang="en">Just right</span><span data-lang="zh">剛剛好</span></b> <span data-lang="en">An average player wins level 1 every time and level 8 about one time in five.</span><span data-lang="zh">普通人第 1 關都會贏，第 8 關大約五次贏一次。</span></p>
+  </div>
+</section>
+<section>
+  <h2><span data-lang="en">What every game has</span><span data-lang="zh">每個遊戲都有</span></h2>
+  <p><span data-lang="en">Eight levels, English and Chinese, saved progress, sound, and offline play. The screen stays still, so your finger never hits the wrong thing. You get a folder you can put on any website, or one file you can send to a friend.</span><span data-lang="zh">八個關卡、中英文、自動存檔、音效、沒有網路也能玩。畫面固定不動，手指不會按錯。做好的是一個資料夾，可以放上任何網站，也能包成一個檔案傳給朋友。</span></p>
+</section>
+<section>
+  <h2><span data-lang="en">Add it to the AI you use</span><span data-lang="zh">裝到你在用的 AI</span></h2>
+  <div class="row tabs" role="tablist"></div>
+  <div id="how"></div>
+  <p><span data-lang="en">Then say your sentence. If you do not know what to make, try: “A night bus driver has to bring everyone home on time.”</span><span data-lang="zh">裝好後說出你的那句話。沒有想法的話，試試：「晚班公車司機要準時把每個人送回家。」</span></p>
+</section>
+<p class="soft"><a href="https://github.com/shiangchian/one-line-game">GitHub</a> <span data-lang="en">has the source, under the MIT license.</span><span data-lang="zh">上有原始碼，MIT 授權。</span></p>
+</main>
+<script>
+(() => {
+  const NAME = "one-line-game", WAYS = {
+    "Claude Code": `claude plugin marketplace add shiangchian/${NAME}\nclaude plugin install ${NAME}@${NAME}`,
+    "ChatGPT Codex": `codex plugin marketplace add shiangchian/${NAME}\ncodex plugin add ${NAME}@${NAME}`,
+    "Gemini CLI": `gemini extensions install https://github.com/shiangchian/${NAME}`
+  };
+  const tabs = document.querySelector(".tabs"), how = document.querySelector("#how"), phone = document.querySelector(".phone");
+  const pick = name => { tabs.innerHTML = Object.keys(WAYS).map(n => `<button role="tab" aria-selected="${n === name}">${n}</button>`).join(""); how.innerHTML = `<pre>${WAYS[name]}</pre>`; };
+  const speak = lang => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === lang));
+    phone.src = `goldfish/?lang=${lang === "en" ? "en" : "zh"}#play/1`;
+    document.querySelector(".top .button").href = `goldfish/?lang=${lang === "en" ? "en" : "zh"}`;
+  };
+  tabs.addEventListener("click", e => { if (e.target.closest("button")) pick(e.target.textContent); });
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => speak(b.dataset.set)));
+  pick("Claude Code");
+  speak(navigator.language.toLowerCase().startsWith("zh") ? "zh-Hant" : "en");
+})();
+</script>
+</body>
+</html>
